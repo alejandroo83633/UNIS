@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial;
+}
+
+
+.container{
+    display: flex;
+    height: 100vh;
+}
+
+
+.left{
+    flex:1;
+    background:#5d0e0b;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+
+.logo{
+    width: 300px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+
+.left img.img-main{
+    width:80%;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.left p{
+    max-width: 300px;
+}
+
+
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+form{
+    width:300px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+input, select{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#5d0e0b;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#9b2222;
+}
+
+.mensaje{
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="left">
+
+    
+    <img src="LOGO EXPOFERIA_Mesa de trabajo 1_Mesa de trabajo 1.png" class="logo" alt="Logo escuela">
+
+    <p>
+    ELIGE TU VOCACIÓN Y ASEGURA TU FUTURO
+    </p>
+
+    <img src="universitarios.jpg" class="img-main">
+
+</div>
+
+
+<div class="right">
+
+<form id="formulario">
+
+<h2>REGISTRATE AQUÍ</h2>
+
+<input type="text" id="nombre" placeholder="Nombre" required>
+<input type="text" id="apellidos" placeholder="Apellidos" required>
+<input type="text" id="telefono" placeholder="Teléfono" required>
+<input type="email" id="correo" placeholder="Correo" required>
+
+<select id="carrera" required>
+<option value="">Selecciona carrera</option>
+<option value="Diseño Gráfico">Diseño Gráfico</option>
+<option value="Arquitectura">Arquitectura</option>
+<option value="Criminología">Criminología</option>
+<option value="Nutrición">Nutrición</option>
+</select>
+
+<button type="submit">Enviar Registro</button>
+
+<p class="mensaje" id="mensaje"></p>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+const url = "https://script.google.com/macros/s/AKfycbz7wA6xVvAECH-XXVOYvKDoosgYqm0PXqhYKJ3tW7WyAjqy_DnMnYj5RndeLgqzoSJE/exec";
+
+document.getElementById("formulario")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const datos = {
+nombre: document.getElementById("nombre").value,
+apellidos: document.getElementById("apellidos").value,
+telefono: document.getElementById("telefono").value,
+correo: document.getElementById("correo").value,
+carrera: document.getElementById("carrera").value
+};
+
+fetch(url,{
+method:"POST",
+body:JSON.stringify(datos)
+})
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("mensaje").innerHTML="Registro guardado 🎓";
+document.getElementById("formulario").reset();
+})
+.catch(error=>{
+document.getElementById("mensaje").innerHTML="Error ❌";
+});
+
+});
+</script>
+
+</body>
+</html>
